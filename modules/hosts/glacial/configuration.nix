@@ -77,9 +77,11 @@
     time.timeZone = "America/Mexico_City";
     users.users.marea = {
       isNormalUser = true;
-      extraGroups = ["wheel" "networkmanager"];
+      extraGroups = ["wheel" "networkmanager" "docker"];
       packages = [];
     };
+
+    virtualisation.docker.enable = true;
 
     nixpkgs.config.allowUnfree = true;
     system.stateVersion = "26.05";
