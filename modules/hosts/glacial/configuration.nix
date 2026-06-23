@@ -13,6 +13,7 @@
       loader.systemd-boot.enable = true;
       loader.efi.canTouchEfiVariables = true;
       kernelPackages = pkgs.linuxPackages_latest;
+      kernelModules = ["uinput"];
       initrd.kernelModules = ["evdi" "nvidia"];
       extraModulePackages = [config.boot.kernelPackages.evdi config.boot.kernelPackages.nvidia_x11];
     };
@@ -20,7 +21,7 @@
     hardware = {
       bluetooth = {
         enable = true;
-        powerOnBoot = false;
+        powerOnBoot = true;
       };
       graphics.enable = true;
       graphics.enable32Bit = true;
@@ -37,6 +38,8 @@
           nvidiaBusId = "PCI:1:0:0";
         };
       };
+      opentabletdriver.enable = true;
+      uinput.enable = true;
     };
     i18n.defaultLocale = "en_US.UTF-8";
     networking.hostName = "glacial";
