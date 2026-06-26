@@ -57,6 +57,7 @@
         clean.extraArgs = "--keep-since 4d --keep 3";
       };
       steam.enable = true;
+      java.enable = true;
     };
     services = {
       gnome.gnome-keyring.enable = true;
@@ -77,6 +78,7 @@
         enable = true;
         wayland.enable = true;
       };
+      flatpak.enable = true;
     };
     time.timeZone = "America/Mexico_City";
     users.users.marea = {
